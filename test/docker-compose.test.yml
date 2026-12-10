@@ -1,0 +1,33 @@
+# Local test rig: relay + two SSH servers (one allowed, one not) + a client
+name: ssh-relay-test
+services:
+  relay:
+    build: ..
+    environment:
+      RELAY_SECRET: test-secret
+      RELAY_TARGETS: " sshd:2222 , "   # deliberate spaces and trailing comma
+  sshd:
+    image: lscr.io/linuxserver/openssh-server:latest
+    environment:
+      USER_NAME: test
+      PUBLIC_KEY_FILE: /keys/id_ed25519.pub
+    volumes:
+      - ${KEY_DIR}:/keys:ro
+  othersshd:
+    image: lscr.io/linuxserver/openssh-server:latest
+    environment:
+      USER_NAME: test
+      PUBLIC_KEY_FILE: /keys/id_ed25519.pub
+    volumes:
+      - ${KEY_DIR}:/keys:ro
+  client:
+    build:
+      context: ..
+      dockerfile_inline: |
+        FROM ssh-relay-test-relay
+        USER root
+        RUN apk add --no-cache openssh-client
+    depends_on: [relay]
+    entrypoint: ["sleep", "infinity"]
+    volumes:
+      - ${KEY_DIR}:/keys:ro
