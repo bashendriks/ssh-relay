@@ -26,4 +26,5 @@ if [ "$count" -eq 0 ]; then
 fi
 
 echo "ssh-relay: starting with $count allowed target(s) on port ${PORT:-5000}"
-exec wstunnel server --restrict-http-upgrade-path-prefix "$RELAY_SECRET" "$@" "ws://0.0.0.0:${PORT:-5000}"
+# WARN: at INFO, wstunnel logs the matched secret and the target on every connection
+exec wstunnel server --log-lvl WARN --restrict-http-upgrade-path-prefix "$RELAY_SECRET" "$@" "ws://0.0.0.0:${PORT:-5000}"

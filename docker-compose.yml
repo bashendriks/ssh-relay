@@ -5,7 +5,7 @@ services:
     restart: unless-stopped
     mem_limit: 64m   # local runs only; on Miget the limit comes from compose.miget.yaml
     environment:
-      RELAY_SECRET: ${RELAY_SECRET:?set RELAY_SECRET}
-      RELAY_TARGETS: ${RELAY_TARGETS:?set RELAY_TARGETS}
+      RELAY_SECRET: ${RELAY_SECRET:-}   # start.sh refuses to start when empty
+      RELAY_TARGETS: ${RELAY_TARGETS:-}
     ports:
       - "127.0.0.1:5000:5000"
