@@ -13,6 +13,6 @@ COPY start.sh /usr/local/bin/start.sh
 RUN sed -i 's/\r$//' /usr/local/bin/start.sh && chmod 755 /usr/local/bin/start.sh
 
 USER relay
-# Miget derives the public port from EXPOSE; its ingress only reaches 5000
+# Lyngbak derives the public port from EXPOSE; its ingress only reaches 5000
 EXPOSE 5000
 ENTRYPOINT ["/usr/local/bin/start.sh"]

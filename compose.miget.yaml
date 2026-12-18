@@ -1,4 +1,4 @@
-# Layered onto docker-compose.yml by Miget at deploy time; plain docker compose ignores it
+# Layered onto docker-compose.yml by Lyngbak at deploy time; plain docker compose ignores it
 services:
   relay:                # the public entry - listens on port 5000
     x-miget:

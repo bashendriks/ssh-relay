@@ -34,7 +34,7 @@ via_relay() {
 out="$(via_relay test-secret sshd || true)"
 [ "$out" = "hello" ] && pass tunnel_ok || fail "tunnel_ok (got '$out')"
 
-# The relay is internet-facing and its logs end up in Miget's log store: no secret, no target names
+# The relay is internet-facing and its logs end up in Lyngbak's log store: no secret, no target names
 logs="$($DC logs relay 2>&1)"
 if printf '%s' "$logs" | grep -q -e test-secret -e 'sshd:2222'; then
   fail "secret_and_targets_not_logged (found in relay logs)"; else pass secret_and_targets_not_logged; fi
