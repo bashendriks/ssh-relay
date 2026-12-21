@@ -55,6 +55,24 @@ credentials too. The secret travels in the request path, so it can show up in th
 logs; turn those off for this site, or rotate the secret (new value in `.env`, `docker compose up -d`, and
 the same value on every client) when logs may have leaked.
 
+### Example: Synology NAS with Portainer, behind a home router
+
+`deploy/synology/` has two Portainer stacks: `proxy-stack.yml` (Caddy, the only container with a port) and
+`relay-stack.yml` (the relay, no port, reachable only over the docker network `proxy`). More containers can
+join `proxy` later and get their own site in the Caddyfile.
+
+1. DNS: a CNAME `relay.example.com` → your router's DDNS name (e.g. `xxx.asuscomm.com`).
+2. Router(s): forward TCP 443 → NAS:8443 and nothing else; with two routers in a row, forward on both. Port 80
+   stays closed: Caddy gets its certificate over 443 (TLS-ALPN). Turn off UPnP and web access from WAN.
+3. On the NAS, copy `Caddyfile.example` to `/volume1/docker/caddy/Caddyfile`.
+4. Portainer → Stacks → `proxy` from `proxy-stack.yml`, with variables `RELAY_DOMAIN` and `RELAY_SECRET`.
+5. Portainer → Stacks → `ssh-relay` from this repository, compose path `deploy/synology/relay-stack.yml`,
+   with variables `RELAY_SECRET` (the same) and `RELAY_TARGETS`.
+6. Test from outside your network (e.g. a phone on mobile data): `https://relay.example.com/` must drop the
+   connection, and DSM and Portainer must not answer from outside at all.
+
+Never forward DSM (5000/5001) or Portainer (9000/9443) ports; reach those over the router's VPN instead.
+
 ## Client
 
 ```

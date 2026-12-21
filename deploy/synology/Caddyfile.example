@@ -1,0 +1,28 @@
+# Copy to /volume1/docker/caddy/Caddyfile on the NAS. {$VAR} comes from the proxy stack's environment.
+{
+	# Certificates via TLS-ALPN on 443 only; port 80 is not forwarded
+	cert_issuer acme {
+		disable_http_challenge
+	}
+	auto_https disable_redirects
+	servers {
+		protocols h1 h2
+	}
+}
+
+{$RELAY_DOMAIN} {
+	# Only the secret path reaches wstunnel; scanners get a dropped connection.
+	# No log directive: the secret is in the path and must not end up in access logs.
+	@relay path /{$RELAY_SECRET}/*
+	handle @relay {
+		reverse_proxy relay:5000
+	}
+	handle {
+		abort
+	}
+}
+
+# Another container later: join it to the external network "proxy", add a DNS record, and add e.g.
+# photos.example.com {
+# 	reverse_proxy photos:8080
+# }
