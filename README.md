@@ -66,7 +66,7 @@ join `proxy` later and get their own site in the Caddyfile.
    stays closed: Caddy gets its certificate over 443 (TLS-ALPN). Turn off UPnP and web access from WAN.
 3. On the NAS, copy `Caddyfile.example` to `/volume1/docker/caddy/Caddyfile`.
 4. Portainer → Stacks → `proxy` from `proxy-stack.yml`, with variables `RELAY_DOMAIN` and `RELAY_SECRET`.
-5. Portainer → Stacks → `ssh-relay` from this repository, compose path `deploy/synology/relay-stack.yml`,
+5. Portainer → Stacks → `ssh-relay`: paste `relay-stack.yml` into the web editor (the image is built from GitHub),
    with variables `RELAY_SECRET` (the same) and `RELAY_TARGETS`.
 6. Test from outside your network (e.g. a phone on mobile data): `https://relay.example.com/` must drop the
    connection, and DSM and Portainer must not answer from outside at all.

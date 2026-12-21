@@ -1,11 +1,12 @@
-# Portainer stack "ssh-relay", deployed from this git repo (compose path: deploy/synology/relay-stack.yml).
+# Portainer stack "ssh-relay": paste into the web editor, or deploy from this repo (deploy/synology/relay-stack.yml).
+# The image is built straight from GitHub, so no local checkout is needed.
 # Publishes no port: only Caddy reaches it, over the docker network "proxy". Deploy the proxy stack first.
 # Stack environment variables (set in Portainer, never in git):
 #   RELAY_SECRET   openssl rand -hex 32
 #   RELAY_TARGETS  host:port list, exactly as the client's ssh HostName
 services:
   relay:
-    build: ../..
+    build: https://github.com/bashendriks/ssh-relay.git#main
     image: ssh-relay:latest
     restart: unless-stopped
     environment:
