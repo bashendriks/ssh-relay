@@ -8,6 +8,7 @@ services:
   relay:
     build: https://github.com/bashendriks/ssh-relay.git#main
     image: ssh-relay:latest
+    pull_policy: build                 # local image: always build it, never pull it from Docker Hub
     restart: unless-stopped
     environment:
       RELAY_SECRET: ${RELAY_SECRET:?set RELAY_SECRET}
